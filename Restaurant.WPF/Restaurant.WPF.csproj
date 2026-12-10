@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType>
+<TargetFramework>net10.0-windows</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<UseWPF>true</UseWPF><EnableWindowsTargeting>true</EnableWindowsTargeting></PropertyGroup>
+	
+<ItemGroup>
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	<ProjectReference Include="..\Restaurant.Domain\Restaurant.Domain.csproj"/>
+	<ProjectReference Include="..\Restaurant.Application\Restaurant.Application.csproj"/>
+	<ProjectReference Include="..\Restaurant.Infrastructure\Restaurant.Infrastructure.csproj"/></ItemGroup>
+</Project>
+
+
+

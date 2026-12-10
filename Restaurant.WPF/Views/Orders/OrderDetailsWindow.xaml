@@ -1,0 +1,30 @@
+<Window x:Class="RestaurantManagementSystem.Views.Orders.OrderDetailsWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        Title="Деталі замовлення" 
+        Height="650" Width="760" MinHeight="500" MinWidth="600" WindowStartupLocation="CenterOwner">
+    <Grid Margin="24"><Grid.RowDefinitions><RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><StackPanel>
+            <TextBlock Text="Деталі замовлення" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="{Binding Number,StringFormat=Замовлення № {0}}" FontSize="17" Margin="0,8"/>
+            <TextBlock Text="{Binding CreatedAt,StringFormat=Створено: {0:g}}"/></StackPanel><StackPanel Grid.Column="1">
+            <TextBlock Text="Статус"/><ComboBox x:Name="StatusCombo"/><TextBlock Text="Тип отримання"/>
+            <TextBlock Text="{Binding Delivery,StringFormat={}{0}}"/></StackPanel></Grid>
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,16">
+            <TextBlock Text="{Binding CustomerAge,StringFormat=Вік: {0}}"/>
+            <TextBlock Text="{Binding KitchenLoad,StringFormat=Завантаження кухні: {0}}"/>
+            <TextBlock Text="{Binding MaxMinutes,StringFormat=Ліміт хв: {0}}"/><TextBlock Text="{Binding CoolingBag,StringFormat=Сумка: {0}}"/></UniformGrid>
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Items}" AutoGenerateColumns="False">
+            <DataGrid.Columns><DataGridTextColumn Header="Позиція" Binding="{Binding ItemName}" Width="*"/>
+                <DataGridTextColumn Header="К-сть" Binding="{Binding Quantity}"/>
+                <DataGridTextColumn Header="Ціна за одиницю" Binding="{Binding UnitPrice,StringFormat={}{0:N2} ₴}"/>
+                <DataGridTextColumn Header="Сума" Binding="{Binding Total,StringFormat={}{0:N2} ₴}"/>
+                <DataGridTextColumn Header="Ккал" Binding="{Binding Calories,StringFormat={}{0:0}}"/></DataGrid.Columns></DataGrid>
+        <DockPanel Grid.Row="3" Margin="0,14,0,0"><StackPanel><TextBlock Text="{Binding Total,StringFormat=Разом: {0:N2} ₴}" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="{Binding Calories,StringFormat=Калорійність: {0:0} ккал}"/></StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Зберегти статус" Click="SaveStatus_Click" Margin="0,0,8,0"/>
+                <Button Content="Закрити" IsCancel="True"/></StackPanel></DockPanel></Grid></Window>

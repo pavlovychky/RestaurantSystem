@@ -1,0 +1,9 @@
+<UserControl x:Class="RestaurantManagementSystem.Views.SettingsView" 
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"><Border Style="{StaticResource Card}" 
+MaxWidth="620" HorizontalAlignment="Left" Margin="30,8"><StackPanel><TextBlock Text="Налаштування ресторану" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+    <TextBlock Text="Назва ресторану"/><TextBox Text="{Binding RestaurantName,UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBlock Text="Адреса"/><TextBox Text="{Binding RestaurantAddress,UpdateSourceTrigger=PropertyChanged}"/><TextBlock Text="Контактний телефон"/>
+    <TextBox Text="{Binding RestaurantPhone,UpdateSourceTrigger=PropertyChanged}"/>
+    <Button Content="Зберегти налаштування" Command="{Binding SaveSettings}" HorizontalAlignment="Left" Margin="0,12"/>
+  </StackPanel></Border></UserControl>

@@ -1,0 +1,3 @@
+using Microsoft.Extensions.Logging.Abstractions;using RestaurantManagementSystem.Application.Services;using RestaurantManagementSystem.Models;using Xunit;
+namespace Restaurant.Tests.Services;
+public sealed class OrderServiceTests {[Fact]public void NewOrderAndStatusChangesArePersisted(){var repo=new InMemoryOrderRepository();var service=new OrderService(repo,NullLogger<OrderService>.Instance);var order=new Order();order.AddItem(new(){MenuItemId=Guid.NewGuid(),ItemName="Drink",UnitPrice=30,Quantity=1});service.Add(order);service.ChangeStatus(order.Id,"Preparing");Assert.Equal("Preparing",repo.Data[0].Status);Assert.Equal(30,repo.Data[0].Total);} }

@@ -1,0 +1,3 @@
+using Microsoft.Extensions.Logging.Abstractions;using RestaurantManagementSystem.Application.Services;using RestaurantManagementSystem.Models;using Xunit;
+namespace Restaurant.Tests.Services;
+public sealed class MenuServiceTests { [Fact] public void AddUpdateAndDeletePersistMenuChanges(){var repository=new InMemoryMenuRepository();var service=new MenuService(repository,NullLogger<MenuService>.Instance);var dish=new Dish{Name="Soup",Price=80};service.Add(dish);Assert.Single(repository.Data);dish.Name="Soup du jour";service.Update(dish);Assert.Equal("Soup du jour",repository.Data[0].Name);service.Delete(dish.Id);Assert.Empty(repository.Data);} }
